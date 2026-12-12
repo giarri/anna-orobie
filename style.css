@@ -1,0 +1,138 @@
+:root {
+  --green: #2e7d32;
+  --green-dark: #1b5e20;
+  --stone: #5d4037;
+  --bg: #f4f1ea;
+  --card: #ffffff;
+  --accent: #d17b3f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: #2b2b2b;
+}
+
+header {
+  padding: 0.75rem 1.5rem 0.75rem;
+  background: linear-gradient(135deg, var(--green-dark), var(--green));
+  color: white;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.stats {
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+#progress-text {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.progress-bar {
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.3);
+  margin-top: 0.4rem;
+  overflow: hidden;
+}
+
+#progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.filters select {
+  border: none;
+  border-radius: 6px;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: rgba(255,255,255,0.9);
+  color: #2b2b2b;
+}
+
+#random-peak-btn {
+  margin-top: 0.6rem;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--accent);
+  color: white;
+}
+
+#random-peak-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+#map {
+  height: calc(100vh - 230px);
+  width: 100%;
+}
+
+footer {
+  text-align: center;
+  font-size: 0.75rem;
+  color: #888;
+  padding: 0.4rem;
+}
+
+/* Leaflet popup styling */
+.peak-popup h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+  color: var(--green-dark);
+}
+
+.peak-popup .elevation {
+  margin: 0 0 0.6rem;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.peak-popup button {
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+}
+
+.peak-popup button.mark {
+  background: var(--green);
+  color: white;
+}
+
+.peak-popup button.unmark {
+  background: #eee;
+  color: #444;
+}
+
+#map .leaflet-tile-pane {
+  filter: grayscale(90%) contrast(1.05) brightness(1.03);
+}
